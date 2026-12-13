@@ -1,0 +1,12 @@
+[package]
+name = "snowluma-relay-lab"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+futures-util = { version = "0.3", features = ["sink"] }
+tokio = { version = "1", features = ["macros", "rt", "net", "time"] }
+tokio-tungstenite = "0.29"
+
+[profile.release]
+strip = true

@@ -1,0 +1,10 @@
+/target/
+/snowluma-onebot-relay
+node_modules/
+.env*
+*.json
+*.log
+*.pem
+*.key
+*.bak*
+__pycache__/

@@ -1,0 +1,19 @@
+[Unit]
+Description=SnowLuma Rust OneBot relay on loopback port %i
+After=network.target docker.service snowluma-onebot-proxy.service
+
+[Service]
+Type=simple
+User=felix
+Group=felix
+LoadCredential=onebot.json:/etc/snowluma-onebot-proxy.json
+ExecStart=/usr/bin/python3 /opt/snowluma-onebot-rust/launch.py %i
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
